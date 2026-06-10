@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Latency-First Whiteboard Sync</title>
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="description" content="Dual-view high-performance whiteboard system" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/assets/index-dgBex3U-.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DCg3hy3r.css">
+  </head>
+  <body>
+    <div id="app">
+      <button id="btn-zen-toggle" title="Zen Mode (Hide UI)">👁</button>
+      <button id="btn-color-toggle" title="Toggle Pencil Color" style="background: black;"></button>
+      <!-- UI wrapper -->
+      <div id="ui-layer">
+        <header>
+          <h1>Whiteboard Sync</h1>
+          <div class="role-selector">
+            <button id="btn-qr-toggle" title="Show Connection QR">📱</button>
+            <button id="btn-fullscreen" title="Toggle Fullscreen (Esc to exit)">⛶</button>
+            <button id="btn-tablet" class="active">Tablet (Input)</button>
+            <button id="btn-laptop">Laptop (View)</button>
+          </div>
+        </header>
+
+        <div id="toolbar" class="toolbar side-palette">
+          <button class="tool active" data-tool="pencil" title="Pencil">✎</button>
+          <button class="tool" data-tool="highlighter" title="Highlighter">🖍</button>
+          <button class="tool" data-tool="glow" title="Glow Pen">✨</button>
+          <button class="tool" data-tool="eraser" title="Eraser">⌫</button>
+          <div class="separator"></div>
+          <button id="btn-undo" title="Undo">↶</button>
+          <button id="btn-clear" title="Clear Page">↻</button>
+        </div>
+
+        <div class="bottom-controls">
+          <div id="page-controls" class="toolbar">
+            <button id="btn-prev-page" title="Previous Page">◀</button>
+            <span id="page-indicator">Page 1/1</span>
+            <button id="btn-next-page" title="Next Page">▶</button>
+            <div class="separator"></div>
+            <select id="select-page-size" title="New Page Size">
+              <option value="a4">A4 Portrait</option>
+              <option value="16:9">16:9 Landscape</option>
+            </select>
+            <button id="btn-add-page" title="Add Page">➕</button>
+          </div>
+        </div>
+        
+        <div id="pan-joystick" class="joystick" title="Drag to Pan">✥</div>
+        <div id="status" class="disconnected">Connecting...</div>
+
+        <div id="qr-container">
+           <canvas id="qr-canvas"></canvas>
+           <span>waiting...</span>
+        </div>
+      </div>
+
+      <!-- Canvas Layers -->
+      <div id="canvas-container">
+        <!-- Background elements if any -->
+        <canvas id="bg-canvas"></canvas>
+        <canvas id="main-canvas"></canvas>
+        <canvas id="active-canvas"></canvas>
+      </div>
+    </div>
+    <script>
+      window.addEventListener('error', (e) => {
+        console.error('Global Error caught:', e.message, e.filename, e.lineno);
+      });
+      window.addEventListener('unhandledrejection', (e) => {
+        console.error('Unhandled Rejection caught:', e.reason);
+      });
+    </script>
+  </body>
+</html>
