@@ -88,6 +88,14 @@ wss.on('connection', (ws) => {
             if (client !== ws && client.readyState === 1) client.send(JSON.stringify(data));
           });
         }
+      } else if (data.type === 'page-size-change') {
+        if (pages[data.pageId]) {
+          pages[data.pageId].size = data.size;
+          const msg = JSON.stringify({ type: 'page-sync', pages, currentPageId });
+          wss.clients.forEach(client => {
+            if (client.readyState === 1) client.send(msg);
+          });
+        }
       }
     } catch (e) {
       console.error('Error parsing message', e);

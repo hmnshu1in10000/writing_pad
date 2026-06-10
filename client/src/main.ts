@@ -164,7 +164,38 @@ const updatePageUI = () => {
   const currentIndex = pageIds.indexOf(currentPageId);
   const indicator = document.getElementById('page-indicator');
   if (indicator) indicator.textContent = `Page ${currentIndex + 1}/${pageIds.length || 1}`;
+
+  const selectPageSize = document.getElementById('select-page-size') as HTMLSelectElement;
+  if (selectPageSize && pages[currentPageId]) {
+    selectPageSize.value = pages[currentPageId].size;
+  }
 };
+
+// Initialize select-page-size value from localStorage on startup and set up change handler
+const selectPageSize = document.getElementById('select-page-size') as HTMLSelectElement;
+if (selectPageSize) {
+  const savedSize = localStorage.getItem('lastSelectedSize') || 'a4';
+  selectPageSize.value = savedSize;
+
+  selectPageSize.addEventListener('change', () => {
+    const size = selectPageSize.value;
+    localStorage.setItem('lastSelectedSize', size);
+
+    if (pages[currentPageId]) {
+      pages[currentPageId].size = size;
+      updatePageDimensions();
+      if (role === 'laptop') {
+        resize();
+      } else {
+        requestRender();
+      }
+    }
+
+    if (ws && ws.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify({ type: 'page-size-change', pageId: currentPageId, size }));
+    }
+  });
+}
 
 document.getElementById('btn-prev-page')?.addEventListener('click', () => {
   const pageIds = Object.keys(pages);
